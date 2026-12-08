@@ -2,14 +2,45 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Talia Cienia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <canvas id="game" tabindex="0" aria-label="Talia Cienia — gra"></canvas>
+  <main id="game-shell">
+    <canvas id="game" tabindex="0" aria-label="Talia Cienia — gra"></canvas>
+    <div id="mobile-controls" aria-label="Sterowanie dotykowe">
+      <div id="game-controls" class="control-layer" hidden>
+        <div class="dpad" aria-label="Ruch ninja">
+          <button class="touch-button" data-action="up" aria-label="Skok">▲</button>
+          <button class="touch-button" data-action="left" aria-label="W lewo">◀</button>
+          <button class="touch-button" data-action="down" aria-label="Kucnij lub ślizg">▼</button>
+          <button class="touch-button" data-action="right" aria-label="W prawo">▶</button>
+        </div>
+        <div class="action-pad" aria-label="Akcje ninja">
+          <button class="touch-button" data-action="jump" aria-label="Skok">Skok</button>
+          <button class="touch-button" data-action="attack" aria-label="Atak kataną">Cios</button>
+          <button class="touch-button" data-action="throw" aria-label="Rzuć shurikenem">Shuriken</button>
+          <button class="touch-button" data-action="parry" aria-label="Paruj">Paruj</button>
+          <button class="touch-button" data-action="dash" aria-label="Dash">Dash</button>
+          <button class="touch-button" data-action="spirit" aria-label="Ożyw broń">Broń</button>
+          <button class="touch-button talk-button" data-action="talk" aria-label="Rozmowa">Rozmowa</button>
+        </div>
+        <button class="touch-button pause-button" data-action="pause" aria-label="Pauza">Ⅱ</button>
+      </div>
+      <div id="map-controls" class="control-layer menu-pad" hidden>
+        <button class="touch-button" data-action="character">Ninja</button>
+        <button class="touch-button" data-action="collection">Kolekcja</button>
+        <button class="touch-button" data-action="forge">Kuźnia</button>
+      </div>
+      <div id="back-control" class="control-layer" hidden>
+        <button class="touch-button back-button" data-action="pause" aria-label="Wróć do mapy">← Mapa</button>
+      </div>
+    </div>
+  </main>
+  <div id="rotate-prompt" role="status">Obróć telefon poziomo, aby zagrać</div>
   <script src="js/util.js"></script>
   <script src="js/levels.js"></script>
   <script src="js/world.js"></script>

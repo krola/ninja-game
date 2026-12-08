@@ -4,10 +4,12 @@ MVP świata 1 (Las Cieni): 3 plansze + boss Strażnik Lasu. Czysty HTML5 Canvas 
 
 ## Uruchomienie
 Otwórz `index.html` w przeglądarce (podwójne kliknięcie). Postęp zapisuje się w `localStorage`.
+Na telefonie obróć ekran poziomo; sterowanie dotykowe pojawi się automatycznie.
 
 ## Sterowanie
 | Klawisz | Akcja |
 |---|---|
+| Ekran dotykowy | Przyciski ruchu i akcji na ekranie; można naciskać kilka jednocześnie |
 | ← → / A D | bieg |
 | Spacja / ↑ / W | skok (przytrzymaj = wyżej, coyote time + bufor) |
 | ↓ w biegu | ślizg · ↓ w miejscu: kucnięcie (w krzakach = ukrycie) |

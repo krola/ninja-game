@@ -1,6 +1,7 @@
 html, body {
   margin: 0;
   height: 100%;
+  height: 100dvh;
   background: #140d07;
   overflow: hidden;
 }
@@ -14,4 +15,84 @@ canvas {
   outline: none;
   touch-action: none;
   box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+}
+#game-shell { position: relative; flex: none; line-height: 0; }
+#mobile-controls { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.control-layer { position: absolute; inset: 0; pointer-events: none; }
+.control-layer[hidden] { display: none !important; }
+.touch-button {
+  box-sizing: border-box;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 5px;
+  border: 1.5px solid rgba(238, 237, 233, .8);
+  border-radius: 14px;
+  color: #f0eee8;
+  background: rgba(25, 20, 17, .58);
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  font: bold 15px "Patrick Hand", "Comic Sans MS", cursive;
+  line-height: 1.05;
+  touch-action: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.touch-button:active { background: rgba(130, 30, 34, .82); transform: scale(.96); }
+.dpad {
+  position: absolute;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template: repeat(2, 50px) / repeat(3, 50px);
+  gap: 5px;
+  pointer-events: none;
+}
+.dpad [data-action="up"] { grid-area: 1 / 2; }
+.dpad [data-action="left"] { grid-area: 2 / 1; }
+.dpad [data-action="down"] { grid-area: 2 / 2; }
+.dpad [data-action="right"] { grid-area: 2 / 3; }
+.action-pad {
+  position: absolute;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(3, 54px);
+  gap: 5px;
+  pointer-events: none;
+}
+.action-pad .touch-button { min-width: 54px; min-height: 48px; font-size: 13px; }
+.action-pad .talk-button { grid-column: 2; }
+.pause-button {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  min-width: 42px;
+  min-height: 42px;
+  font-size: 20px;
+}
+.menu-pad {
+  inset: auto 0 max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.menu-pad .touch-button { min-width: 82px; }
+.back-button {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  padding-inline: 12px;
+}
+#rotate-prompt { display: none; }
+body.touch-device.portrait #game-shell { display: none; }
+body.touch-device.portrait #rotate-prompt {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  color: #f0eee8;
+  font: 28px "Caveat Brush", "Patrick Hand", cursive;
+  text-align: center;
 }

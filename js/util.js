@@ -72,6 +72,9 @@ const Input = {
   pressed: new Set(),
   mouse: { x: -1, y: -1, down: false },
   clicked: false,
+  touchDevice: false,
+  touchPointers: new Map(),
+  touchPressed: new Set(),
   map: {
     ArrowLeft: 'left', KeyA: 'left',
     ArrowRight: 'right', KeyD: 'right',
@@ -90,6 +93,12 @@ const Input = {
     Backspace: 'undo', Delete: 'clear',
   },
   init(canvas) {
+    this.touchDevice = navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches;
+    document.body.classList.toggle('touch-device', this.touchDevice);
+    const syncOrientation = () => document.body.classList.toggle('portrait', innerHeight > innerWidth);
+    syncOrientation();
+    addEventListener('resize', syncOrientation);
+    addEventListener('orientationchange', syncOrientation);
     addEventListener('keydown', e => {
       const a = this.map[e.code];
       if (a) e.preventDefault();
@@ -100,7 +109,33 @@ const Input = {
       if (a === 'mute') Sfx.muted = !Sfx.muted;
     });
     addEventListener('keyup', e => this.keys.delete(e.code));
-    addEventListener('blur', () => this.keys.clear());
+    const clearHeld = () => {
+      this.keys.clear();
+      this.touchPointers.clear();
+      this.touchPressed.clear();
+      this.mouse.down = false;
+      this.clicked = false;
+    };
+    addEventListener('blur', clearHeld);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearHeld(); });
+    const mobileControls = document.getElementById('mobile-controls');
+    const releaseTouch = e => {
+      if (!this.touchPointers.has(e.pointerId)) return;
+      this.touchPointers.delete(e.pointerId);
+    };
+    mobileControls.addEventListener('pointerdown', e => {
+      const button = e.target.closest('[data-action]');
+      if (!button) return;
+      e.preventDefault();
+      e.stopPropagation();
+      button.setPointerCapture(e.pointerId);
+      this.touchPointers.set(e.pointerId, button.dataset.action);
+      this.touchPressed.add(button.dataset.action);
+      Sfx.unlock();
+    });
+    mobileControls.addEventListener('pointerup', releaseTouch);
+    mobileControls.addEventListener('pointercancel', releaseTouch);
+    mobileControls.addEventListener('lostpointercapture', releaseTouch);
     const toView = e => {
       const r = canvas.getBoundingClientRect();
       this.mouse.x = ((e.clientX - r.left) * VIEW_W) / r.width;
@@ -122,14 +157,16 @@ const Input = {
     });
   },
   held(a) {
+    for (const action of this.touchPointers.values()) if (action === a) return true;
     for (const k of this.keys) if (this.map[k] === a) return true;
     return false;
   },
   hit(a) {
-    return this.pressed.has(a);
+    return this.pressed.has(a) || this.touchPressed.has(a);
   },
   endFrame() {
     this.pressed.clear();
+    this.touchPressed.clear();
     this.clicked = false;
   },
 };

@@ -94,9 +94,9 @@ class TitleScene {
     ctx.fillText('Ninja-platformówka w świecie kart', 170, 324);
     ctx.font = `bold 16px ${FONT_TITLE}`;
     ctx.globalAlpha = 0.6 + Math.sin(this.t * 4) * 0.4;
-    ctx.fillText('NACIŚNIJ ENTER', 170, 362);
+    ctx.fillText(Input.touchDevice ? 'DOTKNIJ EKRANU' : 'NACIŚNIJ ENTER', 170, 362);
     ctx.restore();
-    hint(ctx, '← → bieg · Spacja skok · ↓ ślizg/kucnięcie · Shift dash · J cios · K shuriken · L parowanie · Q ożyw broń · E rozmowa · Esc pauza', VIEW_H - 14);
+    if (!Input.touchDevice) hint(ctx, '← → bieg · Spacja skok · ↓ ślizg/kucnięcie · Shift dash · J cios · K shuriken · L parowanie · Q ożyw broń · E rozmowa · Esc pauza', VIEW_H - 14);
   }
 }
 
@@ -222,7 +222,7 @@ class MapScene {
     ctx.restore();
     if (this.msgT > 0) hint(ctx, this.msg, 516);
     else if (Weapon.broken || Weapon.stage() > 0) hint(ctx, Weapon.broken ? 'Twoja broń z kredy pękła — napraw ją w Kuźni (F).' : 'Twoja broń z kredy jest uszkodzona — napraw ją w Kuźni (F).', 516);
-    hint(ctx, '← → karta  ·  Enter zagraj  ·  F Kuźnia Kredy  ·  I karta ninja  ·  G kolekcja  ·  M dźwięk', VIEW_H - 22);
+    hint(ctx, Input.touchDevice ? 'Dotknij karty, aby rozpocząć · Sterowanie i kolekcja poniżej' : '← → karta  ·  Enter zagraj  ·  F Kuźnia Kredy  ·  I karta ninja  ·  G kolekcja  ·  M dźwięk', VIEW_H - 22);
   }
 }
 
